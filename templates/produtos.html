@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+
+<br><br>
+<div class="container">
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <title>Produtos</title>
+  
+    <!-- Aqui vão outros links para CSS, scripts e metadados -->
+</head>
+<body>
+    <!-- O conteúdo visível da página vai aqui -->
+    
+<main>
+    {% block main %}
+    <div class="d-flex justify-content-center">
+        <h1>Produtos</h1>
+        </div>
+        {% block pesquisar %}
+<form class="d-flex"
+ role="search" 
+ action="{{url_for('produtos')}}"
+ method="post">
+        <input class="form-control me-2" type="search" placeholder="Procurar Produto" aria-label="Search" name="pesquisa" style="padding:10px">
+        <button class="btn btn-outline-success" type="submit" style="padding:10px">Search</button>
+      </form><br>
+{% endblock %}
+
+        
+
+        
+   
+    <hr>
+
+    <div class="container">
+        <div class="row g-4">
+
+            {% for produto in produtos %}
+            <div class="col-md-3 col-sm-6">
+                
+                <div class="card h-100 shadow" style="width: 17rem;">
+
+                    <img src="{{ url_for('static', filename='imagens/' + produto.imagem) }}"
+                         class="card-img-top" alt="{{ produto.nome }}">
+
+                    <div class="card-body">
+                        <h4 class="card-title text-center">{{ produto.nome }}</h4>
+                        <hr>
+
+                        <h6 style="color:rgb(255, 145, 0)"><strong>Ingredientes:</strong></h6>
+                        <p>{{ produto.ingredientes }}</p>
+
+                        <h6 style="color:rgb(255, 145, 0)"><strong>Origem:</strong></h6>
+                        <p>{{ produto.origem }}</p>
+
+                        <h6 style="color:rgb(255, 145, 0)"><strong>Descrição:</strong></h6>
+                        <p>{{ produto.descricao }}</p>
+                        
+                        <a href="{{url_for('editar_produto', id=produto.id)}} " class="btn btn-primary">Editar</a>
+                    <a href="{{url_for('deletar_produto', id=produto.id)}}" onclick="return confirm('tem certeza que deseja deletar')" class="btn btn-danger">Deletar</a>
+                    
+                    </div>
+                
+                    
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+    {% endblock %}
+</main>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

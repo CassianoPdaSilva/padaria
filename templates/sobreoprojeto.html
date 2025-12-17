@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<section class="container py-5">
+    <h1 class="mb-4 text-center">Sobre o Projeto</h1>
+
+    <div class="mb-4">
+        <p>
+            Olá! Meu nome é <strong>Cassiano Pereira da Silva</strong>, tenho 17 anos e sou
+            <strong>desenvolvedor FullStack</strong>. Este projeto foi criado com o objetivo de simular
+            o site de uma padaria real enquanto demonstra minhas habilidades em desenvolvimento
+            web completo — do backend ao frontend.
+        </p>
+    </div>
+
+    <h3 class="mt-4">Tecnologias Utilizadas</h3>
+    <ul>
+        <li><strong>Backend:</strong> Flask (Mini-Framework Python)</li>
+        <li><strong>Frontend:</strong> HTML, CSS, JavaScript e Bootstrap</li>
+        <li><strong>Banco de Dados:</strong> SQLite</li>
+        <li><strong>ORM:</strong> SQLAlchemy</li>
+        <li><strong>Template Engine:</strong> Jinja2</li>
+    </ul>
+
+    <h3 class="mt-4">Como o Projeto Funciona</h3>
+    <p>
+        A estrutura do backend em Flask, integrada ao SQLAlchemy, permitiu criar e gerenciar o
+        banco de dados de produtos de forma eficiente. Com as informações já organizadas no banco,
+        utilizei o Jinja2 para conectar o backend ao frontend e gerar as páginas dinamicamente.
+    </p>
+    <p>
+        Dessa forma, foi possível classificar e exibir todos os produtos da padaria com poucas
+        linhas de código, mantendo tudo limpo, escalável e altamente reutilizável.
+    </p>
+
+    <h3 class="mt-4">Objetivo do Projeto</h3>
+    <p>
+        Este site foi desenvolvido como parte do meu portfólio, demonstrando minha capacidade de
+        criar aplicações completas, desde a lógica do servidor e integração com banco de dados
+        até a interface final que o usuário vê.
+    </p>
+</section>
+
+{% endblock%}

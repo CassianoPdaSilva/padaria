@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/customizaçao.css')}}">
+
+    <title>Formulario</title>
+    <!-- Aqui vão outros links para CSS, scripts e metadados -->
+</head>
+<div>
+<body>
+    <!-- O conteúdo visível da página vai aqui -->
+      
+            <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{url_for('home')}}">Pagina inicial</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="{{url_for('produtos')}}">Produtos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('cadastrar_produtos')}}">Cadastrar Produtos</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('sobreprojeto')}}">Sobre o Projeto</a>
+        </li>
+      </ul>
+    {% block pesquisar %}
+    {% endblock %}
+    </div>
+  </div>
+</nav>
+      
+        </li>
+
+        
+  </div>
+</nav>
+
+
+ <div class="container" id="Logo">
+    <div class="d-flex justify-content-center">
+            <img src="{{url_for('static', filename='imagens/Logo.png')}}" id="logo" >
+        </div>
+</div>
+<hr>
+    <main>
+
+      
+    
+        {% block main %}
+        <h1>Pagina Inicial</h1>
+        <div class="container">
+        <p>Padaria Itumbiara – Sabor que Acolhe Todo Dia
+
+Na Padaria Itumbiara, cada fornada é preparada com cuidado, qualidade e aquele carinho que só uma padaria de verdade oferece. Aqui você encontra pães sempre fresquinhos, doces irresistíveis, salgados quentinhos e uma variedade de produtos feitos para deixar o seu dia mais gostoso.
+Seja para o café da manhã, o lanche da tarde ou aquele momento especial com a família, a Padaria Itumbiara é o lugar certo para quem valoriza sabor, tradição e bom atendimento. Venha nos visitar e sinta o aroma, o acolhimento e o prazer de uma experiência feita com dedicação.
+Padaria Itumbiara — onde cada detalhe é pensado para você.</p>
+</div>
+        {% endblock %}
+    </main>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
